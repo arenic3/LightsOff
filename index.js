@@ -135,6 +135,7 @@ function initRenderer() {
 
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1;
+    renderer.domElement.addEventListener('touchstart', onTouchStart, false);
 }
 
 //Setup scene, size, camera and axis helper (for debug)
@@ -710,18 +711,59 @@ function refresh() {
 }
 
 //Raycasting logic to handle clicks within the scene and turn off objects + score logic
-function onMouseClick(event){
-        mouse.x = (event.clientX / window.innerWidth) * 2 -1;
-        mouse.y = -((event.clientY / window.innerHeight) * 2 -1);
+// function onMouseClick(event){
+//         mouse.x = (event.clientX / window.innerWidth) * 2 -1;
+//         mouse.y = -((event.clientY / window.innerHeight) * 2 -1);
+
+//         raycaster.setFromCamera(mouse, camera);
+//         const intersects = raycaster.intersectObjects(scene_objects.map(obj => obj.obj), false);
+
+//         if(intersects.length > 0){
+//             console.log("clicked");
+//             const clickedObj = intersects[0].object;
+//             const idx = scene_objects.findIndex(active => active.obj === clickedObj);
+//             if (idx !== -1){
+//                 const wasIntro = !!scene_objects[idx].isIntro;
+//                 score += Math.max(5, 15 - scene_objects[idx].timeActive);
+//                 if (score > 100) score = 100;
+//                 updateScoreDisplay();
+
+//                 if (scene_objects[idx].createdObj === objects[0]) {
+//                     videoObj.visible = false;
+//                     video.pause();
+//                     video.currentTime = 0;
+//                 }
+
+//                 scene.remove(scene_objects[idx].obj);
+//                 scene.remove(scene_objects[idx].light);
+//                 scene_objects[idx].sound.stop();
+//                 scene_objects[idx].createdObj.created = false;
+//                 scene_objects.splice(idx, 1);
+
+//                 if(wasIntro){
+//                    gameLoop();
+//                 }
+//             }
+
+//         } 
+//  }
+
+// window.addEventListener('click', onMouseClick, false);
+
+function onTouchStart(event) {
+    if (event.touches.length === 1) {
+        const touch = event.touches[0];
+        const rect = renderer.domElement.getBoundingClientRect();
+        mouse.x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
 
         raycaster.setFromCamera(mouse, camera);
         const intersects = raycaster.intersectObjects(scene_objects.map(obj => obj.obj), false);
 
-        if(intersects.length > 0){
-            console.log("clicked");
+        if (intersects.length > 0) {
             const clickedObj = intersects[0].object;
             const idx = scene_objects.findIndex(active => active.obj === clickedObj);
-            if (idx !== -1){
+            if (idx !== -1) {
                 const wasIntro = !!scene_objects[idx].isIntro;
                 score += Math.max(5, 15 - scene_objects[idx].timeActive);
                 if (score > 100) score = 100;
@@ -739,12 +781,10 @@ function onMouseClick(event){
                 scene_objects[idx].createdObj.created = false;
                 scene_objects.splice(idx, 1);
 
-                if(wasIntro){
-                   gameLoop();
+                if (wasIntro) {
+                    gameLoop();
                 }
             }
-
-        } 
- }
-
-window.addEventListener('click', onMouseClick, false);
+        }
+    }
+}
