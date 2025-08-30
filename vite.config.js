@@ -5,5 +5,4 @@ export default defineConfig({
     outDir: 'dist', // Output folder for built assets
     assetsDir: 'assets', // Where to put assets
   },
-  publicDir: 'assets', // Folder for static assets
 });

@@ -42,22 +42,22 @@ const scoreDiv = document.createElement('div');
 //Scene objects, with their coordinates, rotation for the sound to face the correct direction,
 //directional cone main and seconday angle values, hitbox scale, sound file and state.
 let objects = [
-    {x: -0.8, y: -0.6, z: 2.2, rot: 3.1, dir: 80, dir2: 180, scale: 3.5, col: "blue", sound: 'assets/STATIC.mp3', created: false},
-    {x: -3.05, y: -2.6, z: 2.6, rot: 3.1, dir: 80, dir2: 140, scale: 1, col: "goldenrod", sound: 'assets/LAMP.mp3', created: false},
-    {x: -1.4, y: -2.6, z: 2.6, rot: 4, dir: 70, dir2: 90, scale: 1, col: "goldenrod", sound: 'assets/LAMP.mp3', created: false},
-    {x: 2.2, y: -2.2, z: 0, rot: 2, dir: 170, dir2: 220, scale: 8, col: "firebrick", sound: 'assets/CAR.mp3', created: false},
-    {x: -0.3, y: -2.5, z: 0.35, rot: 0, dir: 100, dir2: 120, scale: 1.5, col: "cyan", sound: 'assets/FAUCET.mp3', created: false},
-    {x: 0.15, y: -2.5, z: -2.5, rot: -0.6, dir: 100, dir2: 180, scale: 2, col: "green", sound: 'assets/DRYER.mp3', created: false},
-    {x: -0.55, y: -2.5, z: -2.5, rot: 0, dir: 135, dir2: 200, scale: 2, col: "red", sound: 'assets/WASHER.mp3', created: false},
-    {x: -2.5, y: -0.3, z: -0.65, rot: 4.8, dir: 135, dir2: 180, scale: 1, col: "grey", sound: 'assets/LIGHT.mp3', created: false},
-    {x: -2.6, y: -0.3, z: 2.1, rot: 5, dir: 155, dir2: 210, scale: 2, col: "grey", sound: 'assets/LIGHT.mp3', created: false},
+    {x: -0.8, y: -0.6, z: 2.2, rot: 3.1, dir: 80, dir2: 180, scale: 3.5, col: "blue", sound: 'public/STATIC.mp3', created: false},
+    {x: -3.05, y: -2.6, z: 2.6, rot: 3.1, dir: 80, dir2: 140, scale: 1, col: "goldenrod", sound: 'public/LAMP.mp3', created: false},
+    {x: -1.4, y: -2.6, z: 2.6, rot: 4, dir: 70, dir2: 90, scale: 1, col: "goldenrod", sound: 'public/LAMP.mp3', created: false},
+    {x: 2.2, y: -2.2, z: 0, rot: 2, dir: 170, dir2: 220, scale: 8, col: "firebrick", sound: 'public/CAR.mp3', created: false},
+    {x: -0.3, y: -2.5, z: 0.35, rot: 0, dir: 100, dir2: 120, scale: 1.5, col: "cyan", sound: 'public/FAUCET.mp3', created: false},
+    {x: 0.15, y: -2.5, z: -2.5, rot: -0.6, dir: 100, dir2: 180, scale: 2, col: "green", sound: 'public/DRYER.mp3', created: false},
+    {x: -0.55, y: -2.5, z: -2.5, rot: 0, dir: 135, dir2: 200, scale: 2, col: "red", sound: 'public/WASHER.mp3', created: false},
+    {x: -2.5, y: -0.3, z: -0.65, rot: 4.8, dir: 135, dir2: 180, scale: 1, col: "grey", sound: 'public/LIGHT.mp3', created: false},
+    {x: -2.6, y: -0.3, z: 2.1, rot: 5, dir: 155, dir2: 210, scale: 2, col: "grey", sound: 'public/LIGHT.mp3', created: false},
 ];
 
 let voiceLines = [
-    {line: 'assets/Aanya_vm.mp3'},
-    {line: 'assets/Beau_vm.mp3'},
-    {line: 'assets/Miles_vm.mp3'},
-    {line: 'assets/Nicole_vm.mp3'}
+    {line: 'public/Aanya_vm.mp3'},
+    {line: 'public/Beau_vm.mp3'},
+    {line: 'public/Miles_vm.mp3'},
+    {line: 'public/Nicole_vm.mp3'}
 ];
 
 //Second array to be populated with active objects
@@ -161,7 +161,7 @@ function initAudio() {
 }
 
 function initVideo() {
-    video.src = 'assets/TV.mp4'; // Path to your video file
+    video.src = '/TV.mp4'; // Path to your video file
     video.crossOrigin = 'anonymous';
     video.loop = true;
     video.muted = true; // Set to true if you want autoplay without user interaction
@@ -228,7 +228,7 @@ function initControls() {
 //and one for the exterior which fades the closer the camera gets
 function initMesh() {
     const loader = new GLTFLoader();
-    loader.load('assets/models/interior.glb', (gltf) => {
+    loader.load('public/models/interior.glb', (gltf) => {
         mesh = gltf.scene.children[0];
         console.log(gltf.scene.children);
         mesh.position.set(0, -3, 0);
@@ -249,7 +249,7 @@ function initMesh() {
         
     });
 
-    loader.load('assets/models/exterior.glb', (gltf) => {
+    loader.load('public/models/exterior.glb', (gltf) => {
         mesh2 = gltf.scene.children[0];
         mesh2.position.set(0, -3, 0);
         mesh2.castShadow = true;
