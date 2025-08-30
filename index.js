@@ -77,11 +77,11 @@ document.getElementById('startButton').addEventListener('click', ()=> {
     document.getElementById('header1').style.margin = '10px';
     document.getElementById('header1').style.boxShadow = 'none';
     document.getElementById('header1').style.backgroundColor = 'transparent';
-    document.getElementById('header1').style.fontSize = '2em';
+    document.getElementById('header1').style.fontSize = '1.5em';
     document.getElementById('header2').style.margin = '10px';
     document.getElementById('header2').style.boxShadow = 'none';
     document.getElementById('header2').style.backgroundColor = 'transparent';
-    document.getElementById('header2').style.fontSize = '2em';
+    document.getElementById('header2').style.fontSize = '1.5em';
     document.getElementById('sceneContainer').style.display = 'block';
     document.getElementById('startButton').style.display = 'none';
     document.getElementById('lightbulb').style.display = 'none';
@@ -162,7 +162,7 @@ function initAudio() {
 }
 
 function initVideo() {
-    video.src = '/TV.mp4'; // Path to your video file
+    video.src = 'public/TV.mp4'; // Path to your video file
     video.crossOrigin = 'anonymous';
     video.loop = true;
     video.muted = true; // Set to true if you want autoplay without user interaction
